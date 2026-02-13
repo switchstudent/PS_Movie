@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Cost Analysis</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <style>
+      .currency {
+        color: var(--pico-color-green-600);
+        font-weight: bold;
+      }
+      .blockbuster {
+        color: var(--pico-color-yellow-600);
+        font-weight: bold;
+      }
+      .hit {
+        color: var(--pico-color-blue-600);
+        font-weight: bold;
+      }
+      .average {
+        color: var(--pico-color-gray-600);
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">Movie Analysis</a></li>
+          <li><a href="all-movie-data.html">All Movie Data</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Movie Cost Analysis</h1>
+        <p>
+          Film industry revenue analysis using for loops with multiple revenue
+          streams
+        </p>
+      </hgroup>
+    </header>
+
+    <main class="container">
+      <section>
+        <h2>Most Expensive Movie</h2>
+        <p id="expensive-movie"></p>
+      </section>
+      <section>
+        <h2>Movies Average</h2>
+        <div id="movie-average"></div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small
+        >Learning JavaScript for loops with movie industry data analysis</small
+      >
+    </footer>
+
+    <script>
+      const movieData = [
+        {
+          name: "Kabhi Khushi Kabhi Gham",
+          genre: "Drama",
+          boxOffice: 500,
+          satelliteRights: 120,
+          ottRights: 70,
+          musicRights: 20,
+        },
+        {
+          name: "Dilwale Dulhania Le Jayenge",
+          genre: "Romance",
+          boxOffice: 550,
+          satelliteRights: 130,
+          ottRights: 80,
+          musicRights: 25,
+        },
+        {
+          name: "3 Idiots",
+          genre: "Comedy",
+          boxOffice: 600,
+          satelliteRights: 140,
+          ottRights: 90,
+          musicRights: 30,
+        },
+        {
+          name: "Bajrangi Bhaijaan",
+          genre: "Action",
+          boxOffice: 700,
+          satelliteRights: 160,
+          ottRights: 100,
+          musicRights: 40,
+        },
+        {
+          name: "Padmaavat",
+          genre: "Historical",
+          boxOffice: 800,
+          satelliteRights: 180,
+          ottRights: 110,
+          musicRights: 45,
+        },
+      ];
+      function totalavgcost() {
+        for (let i = 0; i < movieData.length; i++) {
+          const movie = movieData[i];
+          const totalcost =
+            movie.boxOffice +
+            movie.satelliteRights +
+            movie.ottRights +
+            movie.musicRights;
+          const averagecost = totalcost / movieData.length;
+
+          movie.totalcost = totalcost;
+          movie.averagecost = averagecost;
+        }
+      }
+      function findmostExpensivemovie() {
+        totalavgcost();
+        let bestMovie = movieData[0];
+        for (let i = 1; i < movieData.length; i++) {
+          if (movieData[i].totalcost > bestMovie.totalcost) {
+            bestMovie = movieData[i];
+          }
+        }
+        return bestMovie;
+      }
+      console.log(findmostExpensivemovie());
+      function displayExpensiveMovie() {
+        const Expensivemov = findmostExpensivemovie();
+        document.getElementById("expensive-movie").innerHTML = `
+        <article>
+        <header> Most Expensive Movie</header>
+        <p><strong>Name:</strong> ${Expensivemov.name}</p>
+        <p><strong>Genre:</strong> ${Expensivemov.genre}</p>
+       <p><strong>Box Office: ₹${Expensivemov.boxOffice}Cr</strong></p>
+       <p><strong>Satellite Rights: ₹${Expensivemov.satelliteRights}Cr</strong></p>
+       <p><strong>OTT Rights: ₹${Expensivemov.ottRights}Cr</strong></p>
+       <p><strong>Music Rights: ₹${Expensivemov.musicRights}Cr</strong></p>
+       <footer>
+        <p><strong>Total Cost: ₹${Expensivemov.totalcost}Cr</strong></p>
+        </footer>
+      </article>`;
+      }
+      function calculateAvg() {
+        let totalBoxOffice = 0;
+        let totalSatelliteRights = 0;
+        let totalOTT = 0;
+        let totalmusicRights = 0;
+        for (let i = 0; i < movieData.length; i++) {
+          totalBoxOffice += movieData[i].boxOffice;
+          totalSatelliteRights += movieData[i].satelliteRights;
+          totalOTT += movieData[i].ottRights;
+          totalmusicRights += movieData[i].musicRights;
+        }
+        const numOfMovie = movieData.length;
+        const totalmovieCost =
+          totalBoxOffice + totalSatelliteRights + totalOTT + totalmusicRights;
+        const totalAvg = totalmovieCost / numOfMovie;
+
+        return {
+          boxOfficeAvg: totalBoxOffice / numOfMovie,
+          sateliteRightAvg: totalSatelliteRights / numOfMovie,
+          ottrightAvg: totalOTT / numOfMovie,
+          musicAvg: totalmusicRights / numOfMovie,
+          totalmovieCost,
+          totalAvg,
+        };
+      }
+      function displayAvg() {
+        TotalAvg = calculateAvg();
+        document.getElementById("movie-average").innerHTML = `
+        <article>
+        <header>Movies Average</header>
+        <p><strong>Total Cost of All Movies:₹${TotalAvg.totalmovieCost}Cr</strong> </p>
+        <p><strong>Total Average Cost of All Movies: ₹${TotalAvg.totalAvg}Cr</strong></p>
+       <p><strong>Total Box Office Average: ₹${TotalAvg.boxOfficeAvg}Cr</strong></p>
+       <p><strong> Total Satellite Rights Average: ₹${TotalAvg.sateliteRightAvg}Cr</strong></p>
+       <p><strong> Total OTT Rights Averages: ₹${TotalAvg.ottrightAvg}Cr</strong></p>
+       <footer>
+       <p><strong> Total Music Rights Average: ₹${TotalAvg.musicAvg}Cr</strong></p>
+       </footer>
+      </article>`;
+      }
+
+      function generateAnalysisReport() {
+        displayExpensiveMovie();
+        displayAvg();
+      }
+
+      document.addEventListener("DOMContentLoaded", generateAnalysisReport);
+    </script>
+  </body>
+</html>
